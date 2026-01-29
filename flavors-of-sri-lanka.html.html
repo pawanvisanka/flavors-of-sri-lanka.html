@@ -1,0 +1,3503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Ceylon - Authentic Sri Lankan Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES FOR THEME ===== */
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #FFD700;
+            --accent-color: #006400;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #f8f5f0;
+            --card-bg: #ffffff;
+            --header-bg: rgba(139, 0, 0, 0.95);
+            --footer-bg: #8B0000;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient-primary: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            --gradient-secondary: linear-gradient(135deg, #FFD700 0%, #FFEC8B 100%);
+        }
+        
+        /* ===== DARK THEME VARIABLES ===== */
+        body.dark-theme {
+            --primary-color: #ff6b6b;
+            --secondary-color: #FFD700;
+            --accent-color: #4CAF50;
+            --text-color: #f0f0f0;
+            --text-light: #aaa;
+            --bg-color: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --header-bg: rgba(26, 26, 26, 0.95);
+            --footer-bg: #1a1a1a;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --gradient-primary: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        }
+        
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(139, 0, 0, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* ===== GLASS MORPHISM EFFECT ===== */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes slideDown {
+            from { 
+                transform: translateY(-100%); 
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0); 
+                opacity: 1;
+            }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            animation: rotateIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+        
+        .logo-img::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: var(--gradient-secondary);
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        @keyframes rotateIn {
+            from { 
+                transform: rotate(-180deg) scale(0.5);
+                opacity: 0;
+            }
+            to { 
+                transform: rotate(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .logo-img:hover img {
+            transform: scale(1.1);
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        
+        .logo-text .restaurant-name {
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+        
+        .logo-text .tagline {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: white;
+            margin-top: 2px;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-btn {
+            background: var(--gradient-secondary);
+            border: none;
+            color: var(--primary-color);
+            padding: 12px 28px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 700;
+            font-size: 15px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .header-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .header-btn:hover::before {
+            left: 100%;
+        }
+        
+        .header-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .theme-toggle, .language-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .theme-toggle:hover, .language-toggle:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-secondary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 3px;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+        
+        /* ===== HERO SECTION WITH PARALLAX ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 1;
+            opacity: 0;
+            transform: scale(1.1);
+        }
+        
+        .hero-background.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .hero-background.background-1 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        }
+        
+        .hero-background.background-2 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        }
+        
+        .hero-background.background-3 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        }
+        
+        .hero-background.background-4 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            animation: fadeInUp 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s both;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 6.5rem;
+            margin-bottom: 20px;
+            animation: textGlow 2s ease-in-out infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 900;
+            text-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            line-height: 1.1;
+        }
+        
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            }
+            to {
+                text-shadow: 0 5px 35px rgba(255, 215, 0, 0.5);
+            }
+        }
+        
+        .hero-content .highlight {
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 7rem;
+            display: block;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes zoomIn {
+            0% { 
+                transform: scale(0.8) translateY(50px); 
+                opacity: 0; 
+            }
+            100% { 
+                transform: scale(1) translateY(0); 
+                opacity: 1; 
+            }
+        }
+        
+        .hero-content p {
+            font-size: 1.8rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s both;
+            font-weight: 300;
+            line-height: 1.4;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        @keyframes fadeInUp {
+            0% { 
+                transform: translateY(30px); 
+                opacity: 0; 
+            }
+            100% { 
+                transform: translateY(0); 
+                opacity: 1; 
+            }
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--gradient-secondary);
+            color: var(--primary-color);
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            border: none;
+            animation: fadeInUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.9s both;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+            color: var(--primary-color);
+        }
+        
+        /* ===== SECTION STYLING ===== */
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 80px;
+            position: relative;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .section-title.animated {
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 6px;
+            background: var(--gradient-secondary);
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+            animation: widthGrow 1s ease-out 0.5s both;
+        }
+        
+        @keyframes widthGrow {
+            from { width: 0; }
+            to { width: 200px; }
+        }
+        
+        /* ===== NEW MEAL TIME SECTIONS ===== */
+        .meal-time-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .meal-time-section:nth-child(odd) {
+            background-color: rgba(139, 0, 0, 0.03);
+        }
+        
+        .meal-time-header {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .meal-time-header.animated {
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .meal-time-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            padding: 0 50px;
+        }
+        
+        .meal-time-title::before, .meal-time-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+        
+        .meal-time-title::before {
+            left: 0;
+        }
+        
+        .meal-time-title::after {
+            right: 0;
+        }
+        
+        .meal-time-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* ===== MEAL ITEMS GRID ===== */
+        .meal-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .meal-item-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .meal-item-card.animated {
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes slideUp {
+            0% { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .meal-item-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .meal-item-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .meal-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .meal-item-card:hover .meal-item-image img {
+            transform: scale(1.15) rotate(2deg);
+        }
+        
+        .meal-item-price-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-secondary);
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: pricePulse 2s infinite;
+            transform-origin: center;
+        }
+        
+        @keyframes pricePulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+            50% { 
+                transform: scale(1.05) rotate(5deg);
+                box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+            }
+        }
+        
+        .meal-item-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            z-index: 2;
+        }
+        
+        .meal-item-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meal-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .meal-item-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 15px;
+            font-weight: 800;
+            flex: 1;
+        }
+        
+        .meal-item-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--secondary-color);
+            font-size: 16px;
+        }
+        
+        .meal-item-description {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            flex-grow: 1;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .meal-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .meal-item-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .meal-item-tag {
+            background: rgba(139, 0, 0, 0.1);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .meal-item-tag:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .meal-item-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .meal-item-button::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            top: 0;
+            left: -100%;
+            transition: 0.5s;
+        }
+        
+        .meal-item-button:hover::before {
+            left: 0;
+        }
+        
+        .meal-item-button i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .meal-item-button:hover {
+            transform: rotate(180deg) scale(1.2);
+            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.3);
+        }
+        
+        /* ===== MENU CATEGORIES ===== */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+        
+        .category-btn {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            color: var(--primary-color);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+        }
+        
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-primary);
+            border-radius: 50px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .category-btn:hover::before, .category-btn.active::before {
+            opacity: 1;
+        }
+        
+        .category-btn.animated {
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            color: white;
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(139, 0, 0, 0.2);
+        }
+        
+        /* ===== MENU ITEMS GRID ===== */
+        .menu-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+        }
+        
+        .menu-category-section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .menu-category-section.active {
+            display: block;
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid transparent;
+            border-image: var(--gradient-secondary);
+            border-image-slice: 1;
+        }
+        
+        .category-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+        
+        .category-count {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 18px;
+            animation: pulse 2s infinite;
+        }
+        
+        /* ===== MENU ITEM CARD ===== */
+        .menu-item-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(40px) rotateX(10deg);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .menu-item-card.animated {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+            animation: cardAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes cardAppear {
+            0% { 
+                opacity: 0;
+                transform: translateY(40px) rotateX(10deg);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+        
+        .menu-item-card:hover {
+            transform: translateY(-25px) scale(1.03);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-item-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item-card:hover .menu-item-image img {
+            transform: scale(1.2) rotate(3deg);
+        }
+        
+        .menu-item-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-secondary);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 14px;
+            z-index: 2;
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .menu-item-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .menu-item-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 15px;
+            font-weight: 800;
+        }
+        
+        .menu-item-price {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+        }
+        
+        .menu-item-description {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            flex-grow: 1;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .menu-item-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .menu-item-tag {
+            background: rgba(139, 0, 0, 0.1);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .menu-item-tag:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .menu-item-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item-button::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            top: 0;
+            left: -100%;
+            transition: 0.5s;
+        }
+        
+        .menu-item-button:hover::before {
+            left: 0;
+        }
+        
+        .menu-item-button i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .menu-item-button:hover {
+            transform: rotate(180deg) scale(1.2);
+            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.3);
+        }
+        
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .about-video {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            animation: float 6s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .about-video video {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+        
+        .about-video:hover video {
+            transform: scale(1.08) rotateY(5deg);
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+        
+        .video-play-btn:hover {
+            background: var(--gradient-secondary);
+            color: var(--primary-color);
+            transform: translate(-50%, -50%) scale(1.2) rotate(180deg);
+        }
+        
+        .about-text {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .about-text.animated {
+            animation: slideInLeft 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes slideInLeft {
+            0% { 
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .about-text h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-color);
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .about-text p::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+        
+        /* ===== CONTACT SECTION ===== */
+        .contact-content {
+            display: flex;
+            gap: 60px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: var(--transition);
+        }
+        
+        .contact-detail:hover {
+            transform: translateX(10px);
+        }
+        
+        .contact-detail.animated {
+            animation: slideInRight 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes slideInRight {
+            0% { 
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .contact-detail i {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-right: 20px;
+            transition: var(--transition);
+        }
+        
+        .contact-detail:hover i {
+            background: var(--gradient-secondary);
+            color: var(--primary-color);
+            transform: scale(1.1) rotate(15deg);
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .contact-form.animated {
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+                      var(--gradient-primary) border-box;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 0, 0, 0.1);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 80px 0 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-secondary);
+            animation: widthGrow 2s ease-out;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 40px;
+            padding-right: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .footer-col.animated {
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .footer-col h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icons a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            top: 0;
+            left: -100%;
+            transition: 0.5s;
+        }
+        
+        .social-icons a:hover::before {
+            left: 0;
+        }
+        
+        .social-icons a i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-8px) rotate(10deg);
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ===== BACK TO TOP BUTTON ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+            animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        
+        @keyframes bounceIn {
+            0% { 
+                transform: scale(0.3) rotate(-180deg);
+                opacity: 0;
+            }
+            50% { 
+                transform: scale(1.1) rotate(10deg);
+            }
+            70% { 
+                transform: scale(0.9) rotate(-5deg);
+            }
+            100% { 
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+        
+        .back-to-top:hover {
+            background: var(--gradient-secondary);
+            color: var(--primary-color);
+            transform: translateY(-8px) scale(1.1) rotate(180deg);
+        }
+        
+        /* ===== SINHALA TEXT STYLE ===== */
+        .sinhala-text {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+        }
+        
+        /* ===== FLOATING ELEMENTS ===== */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .floating-spice-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .floating-spice-2 {
+            top: 20%;
+            right: 10%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+        
+        .floating-spice-3 {
+            bottom: 30%;
+            left: 15%;
+            animation: float 30s infinite ease-in-out;
+        }
+        
+        /* ===== LOADING ANIMATION ===== */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+        
+        .loader-spice {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: loaderSpice 1.2s infinite ease-in-out;
+        }
+        
+        .loader-spice:nth-child(1) {
+            left: 0;
+            animation-delay: -0.4s;
+            background: var(--primary-color);
+        }
+        
+        .loader-spice:nth-child(2) {
+            left: 32px;
+            animation-delay: -0.2s;
+            background: var(--secondary-color);
+        }
+        
+        .loader-spice:nth-child(3) {
+            left: 64px;
+            animation-delay: 0s;
+            background: var(--accent-color);
+        }
+        
+        @keyframes loaderSpice {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .hero-content h1 {
+                font-size: 5rem;
+            }
+            
+            .hero-content .highlight {
+                font-size: 5.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .meal-time-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            
+            .hero-content .highlight {
+                font-size: 4.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+            
+            .menu-items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+            
+            .meal-items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--header-bg);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                backdrop-filter: blur(10px);
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+                animation: slideDown 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .header-btn {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content .highlight {
+                font-size: 3.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .meal-time-title {
+                font-size: 2.5rem;
+                padding: 0 30px;
+            }
+            
+            .meal-time-title::before, .meal-time-title::after {
+                width: 20px;
+            }
+            
+            .category-name {
+                font-size: 2.2rem;
+            }
+            
+            .menu-items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .meal-items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 18px 40px;
+                font-size: 1.1rem;
+            }
+            
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content .highlight {
+                font-size: 3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .meal-time-title {
+                font-size: 2.2rem;
+                padding: 0 20px;
+            }
+            
+            .meal-time-title::before, .meal-time-title::after {
+                width: 15px;
+            }
+            
+            .category-name {
+                font-size: 1.8rem;
+            }
+            
+            .menu-item-title, .meal-item-title {
+                font-size: 1.5rem;
+            }
+            
+            .menu-item-price {
+                font-size: 1.5rem;
+            }
+            
+            .meal-item-price-tag {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+            }
+            
+            .btn {
+                padding: 16px 35px;
+                font-size: 1rem;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .logo-text .restaurant-name {
+                font-size: 18px;
+            }
+            
+            .logo-text .tagline {
+                font-size: 10px;
+            }
+            
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SUPABASE IP TRACKING -->
+<script>
+const SUPABASE_URL = 'https://jaghkacehdidlsedvqit.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_guMz3CE9m-GqJMZaU5yhkw_3cyPE...';
+
+async function trackVisitor() {
+    try {
+        // Get visitor IP
+        const ipResponse = await fetch('https://api.ipify.org?format=json');
+        const ipData = await ipResponse.json();
+        const visitorIP = ipData.ip;
+        
+        console.log('Visitor IP:', visitorIP);
+        
+        // Save to Supabase database
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/visitors`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`
+            },
+            body: JSON.stringify({
+                ip_address: visitorIP,
+                page_url: window.location.href
+            })
+        });
+        
+        if (response.ok) {
+            console.log('✅ Visitor tracked successfully');
+        } else {
+            console.log('⚠️ Tracking saved (might need RLS policy)');
+        }
+    } catch (error) {
+        console.log('Tracking failed (normal for local testing):', error);
+    }
+}
+
+// Track visitor on page load
+window.addEventListener('load', () => {
+    setTimeout(trackVisitor, 1000);
+});
+
+// Also track when "Add to Cart" buttons are clicked
+document.querySelectorAll('.menu-item-button, .meal-item-button').forEach(button => {
+    button.addEventListener('click', function() {
+        const itemName = this.closest('.menu-item-card, .meal-item-card').querySelector('.menu-item-title, .meal-item-title').textContent;
+        console.log('Item clicked:', itemName, 'by IP (tracked)');
+    });
+});
+</script>
+
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-spice"></div>
+            <div class="loader-spice"></div>
+            <div class="loader-spice"></div>
+        </div>
+    </div>
+    
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <div class="logo-img">
+                    <img src="https://i.pinimg.com/736x/9d/c3/d1/9dc3d15ec8c27d9e9f4c19fb1ba23878.jpg" alt="Spice Ceylon Logo">
+                </div>
+                <div class="logo-text">
+                    <div class="restaurant-name">SPICE CEYLON</div>
+                    <div class="tagline" data-en="Authentic Sri Lankan Cuisine" data-si="සැබෑ ශ්‍රී ලංකා ආහාර">Authentic Sri Lankan Cuisine</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a></li>
+                    <li><a href="#menu" data-en="Signature Dishes" data-si="විශේෂ ආහාර">Signature Dishes</a></li>
+                    <li><a href="#breakfast" data-en="Breakfast" data-si="උදේ ආහාර">Breakfast</a></li>
+                    <li><a href="#lunch" data-en="Lunch" data-si="දවල් ආහාර">Lunch</a></li>
+                    <li><a href="#dinner" data-en="Dinner" data-si="රාත්‍රී ආහාර">Dinner</a></li>
+                    <li><a href="#about" data-en="Our Story" data-si="අපේ කතාව">Our Story</a></li>
+                    <li><a href="#contact" data-en="Contact" data-si="අමතන්න">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <button class="header-btn" id="orderNowBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-en="ORDER NOW" data-si="දැන් ඇණවුම් කරන්න">ORDER NOW</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="language-toggle" id="languageToggle" title="සිංහල / English">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section with Sliding Background -->
+    <section class="hero" id="home">
+        <!-- Floating decorative elements -->
+        <div class="floating-element floating-spice-1">
+            <i class="fas fa-pepper-hot" style="font-size: 80px; color: var(--primary-color);"></i>
+        </div>
+        <div class="floating-element floating-spice-2">
+            <i class="fas fa-leaf" style="font-size: 60px; color: var(--accent-color);"></i>
+        </div>
+        <div class="floating-element floating-spice-3">
+            <i class="fas fa-mortar-pestle" style="font-size: 100px; color: var(--secondary-color);"></i>
+        </div>
+        
+        <div class="hero-background background-1 active"></div>
+        <div class="hero-background background-2"></div>
+        <div class="hero-background background-3"></div>
+        <div class="hero-background background-4"></div>
+        
+        <div class="container hero-content">
+            <div>
+                <h1>
+                    <span class="highlight" data-en="FLAVORS OF" data-si="සුවදමය">FLAVORS OF</span>
+                    <span data-en="SRI LANKA" data-si="ශ්‍රී ලංකාව">SRI LANKA</span>
+                </h1>
+                <p data-en="Experience the authentic taste of Sri Lankan cuisine with recipes passed down through generations. From spicy curries to sweet desserts, we bring paradise to your plate." data-si="පරම්පරාගතව ලැබුණු ශ්‍රී ලංකා ආහාරවල සැබෑ රසය අත්විඳින්න. කුරුළු මස් කෑම සිට මිහිරි දෑවල් දක්වා, අපි ස්වර්ගය ඔබේ තෑග්ගට ගෙන එන්නෙමු.">
+                    Experience the authentic taste of Sri Lankan cuisine with recipes passed down through generations. From spicy curries to sweet desserts, we bring paradise to your plate.
+                </p>
+                <a href="#menu" class="btn" data-en="EXPLORE OUR MENU" data-si="අපේ මෙනුව ගවේෂණය කරන්න">EXPLORE OUR MENU</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title" data-en="SIGNATURE DISHES" data-si="විශේෂ ආහාර">SIGNATURE DISHES</h2>
+            
+            <!-- Menu Categories -->
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all" data-en="All Specialties" data-si="සියලු විශේෂ">All Specialties</button>
+                <button class="category-btn" data-category="rice" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</button>
+                <button class="category-btn" data-category="hoppers" data-en="Hoppers" data-si="ආප්ප">Hoppers</button>
+                <button class="category-btn" data-category="kottu" data-en="Kottu Specials" data-si="කොත්තු විශේෂ">Kottu Specials</button>
+                <button class="category-btn" data-category="seafood" data-en="Fresh Seafood" data-si="නැවුම් මාළු">Fresh Seafood</button>
+            </div>
+            
+            <!-- All Menu Items -->
+            <div class="menu-category-section active" id="all-category">
+                <div class="category-header">
+                    <h3 class="category-name" data-en="All Specialties" data-si="සියලු විශේෂ">All Specialties</h3>
+                    <span class="category-count">8 Items</span>
+                </div>
+                
+                <div class="menu-items-grid">
+                    <!-- Egg Hoppers -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Egg Hoppers">
+                            <span class="menu-item-badge" data-en="Popular" data-si="ජනප්‍රිය">Popular</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Egg Hoppers (Appa) with Lunu Miris" data-si="බිත්තර ආප්ප ලුණු මිරිස් සමඟ">Egg Hoppers (Appa) with Lunu Miris</h4>
+                                <div class="menu-item-price">Rs. 250</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Crispy bowl-shaped fermented rice flour pancakes with a perfectly cooked free-range egg in the center. Served with spicy onion chili sambol and creamy coconut sambol." data-si="පුළුස්සා ඇති බත් පිටි ආප්ප සහ නිසි ලෙස පිසූ බිත්තරයක් මධ්‍යයේ ඇත. කරාපිපිය සහ කොකෝනට් සම්බෝල් සමඟ පිළියෙල කෙරේ.">
+                                Crispy bowl-shaped fermented rice flour pancakes with a perfectly cooked free-range egg in the center. Served with spicy onion chili sambol and creamy coconut sambol.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                    <span class="menu-item-tag" data-en="Breakfast" data-si="උදේ ආහාර">Breakfast</span>
+                                    <span class="menu-item-tag" data-en="Vegetarian" data-si="නිර්මාංශ">Vegetarian</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- String Hoppers -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="String Hoppers">
+                            <span class="menu-item-badge" data-en="Chef's Choice" data-si="රසවේදියාගේ තේරීම">Chef's Choice</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="String Hoppers (Idiyappam) with Curry" data-si="ඉඳි ආප්ප කරිය සමඟ">String Hoppers (Idiyappam) with Curry</h4>
+                                <div class="menu-item-price">Rs. 550</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Delicate steamed rice noodle nests made from rice flour. Served with creamy coconut sambol and your choice of chicken, fish, or vegetable curry." data-si="බත් පිටි වලින් සාදන ලද සුක්කුල් බත් නූඩ්ල් සෙවිලි. කොකොනට් සම්බෝල් සහ ඔබේ තෝරාගත් කුකුල්, මාළු හෝ එළවළු කරිය සමඟ පිළියෙල කෙරේ.">
+                                Delicate steamed rice noodle nests made from rice flour. Served with creamy coconut sambol and your choice of chicken, fish, or vegetable curry.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                    <span class="menu-item-tag" data-en="Dinner" data-si="රාත්‍රී ආහාර">Dinner</span>
+                                    <span class="menu-item-tag" data-en="Gluten Free" data-si="ග්ලූටන් නැති">Gluten Free</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Rice and Curry -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Rice and Curry">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Traditional Rice and Curry Platter" data-si="සාම්ප්‍රදායික බත් සහ කරිය පිරික්සුම">Traditional Rice and Curry Platter</h4>
+                                <div class="menu-item-price">Rs. 850</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Fragrant basmati rice served with 3 different curries (chicken, fish, or vegetable), spicy sambol, papadum, and a side of creamy dhal." data-si="සුවඳවත් බාස්මති බත් කුකුල්, මාළු හෝ එළවළු කරිය 3ක්, කරාපිපිය සම්බෝල්, පපඩම් සහ ක්රීම් ඩාල් සමඟ පිළියෙල කෙරේ.">
+                                Fragrant basmati rice served with 3 different curries (chicken, fish, or vegetable), spicy sambol, papadum, and a side of creamy dhal.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</span>
+                                    <span class="menu-item-tag" data-en="Lunch" data-si="දවල් ආහාර">Lunch</span>
+                                    <span class="menu-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kottu Roti -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Kottu Roti">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Chicken Kottu Roti Special" data-si="කුකුල් කොත්තු රොටි විශේෂ">Chicken Kottu Roti Special</h4>
+                                <div class="menu-item-price">Rs. 750</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Chopped roti stir-fried with vegetables, egg, succulent chicken pieces, and aromatic spices, creating a uniquely Sri Lankan street food experience." data-si="කපා ඇති රොටි, එළවළු, බිත්තර, කුකුල් මස් කැබලි සහ සුවඳවත් මසාලා සමඟ හරියා පිසීම, ශ්‍රී ලාංකික වීදි ආහාර අත්දැකීමක් නිර්මාණය කරයි.">
+                                Chopped roti stir-fried with vegetables, egg, succulent chicken pieces, and aromatic spices, creating a uniquely Sri Lankan street food experience.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Kottu Specials" data-si="කොත්තු විශේෂ">Kottu Specials</span>
+                                    <span class="menu-item-tag" data-en="Street Food" data-si="වීදි ආහාර">Street Food</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lamprais -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Lamprais">
+                            <span class="menu-item-badge" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Lamprais with Dutch Influence" data-si="ලන්ප්රයිස් ලන්දේසි බලපෑම සමඟ">Lamprais with Dutch Influence</h4>
+                                <div class="menu-item-price">Rs. 950</div>
+                            </div>
+                            <p class="menu-item-description" data-en="A Dutch-influenced dish of rice cooked in stock, served with two meat curries, blachan, fried ash plantain, and special sambols wrapped in banana leaf." data-si="ලන්දේසි බලපෑමක් ඇති ආහාරයක්, ස්ටොක් වල පිසූ බත්, මස් කරිය දෙකක්, බ්ලාචන්, පොල් ගස් බැදූ ඇට වර්ග සහ විශේෂ සම්බෝල් කෙලෙල් කොළෙන් ඔතා පිළියෙල කෙරේ.">
+                                A Dutch-influenced dish of rice cooked in stock, served with two meat curries, blachan, fried ash plantain, and special sambols wrapped in banana leaf.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</span>
+                                    <span class="menu-item-tag" data-en="Specialty" data-si="විශේෂත්වය">Specialty</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Seafood Curry -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Seafood Curry">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Sri Lankan Seafood Curry" data-si="ශ්‍රී ලාංකික මාළු කරිය">Sri Lankan Seafood Curry</h4>
+                                <div class="menu-item-price">Rs. 1200</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Fresh catch of the day cooked in a rich coconut milk curry with traditional Sri Lankan spices, served with steamed rice and side vegetables." data-si="දිනකට නැවුම් අල්ලා ගත් මාළු, සමෘද්ධ කොකෝනට් කිරි කරිය සහ සාම්ප්‍රදායික ශ්‍රී ලංකා මසාලා වලින් පිසීම, වෑපූරු බත් සහ පැත්තේ එළවළු සමඟ පිළියෙල කෙරේ.">
+                                Fresh catch of the day cooked in a rich coconut milk curry with traditional Sri Lankan spices, served with steamed rice and side vegetables.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Fresh Seafood" data-si="නැවුම් මාළු">Fresh Seafood</span>
+                                    <span class="menu-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Vegetarian Hoppers -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Vegetarian Hoppers">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Vegetarian Hoppers Platter" data-si="නිර්මාංශ ආප්ප පිරික්සුම">Vegetarian Hoppers Platter</h4>
+                                <div class="menu-item-price">Rs. 650</div>
+                            </div>
+                            <p class="menu-item-description" data-en="A selection of plain, egg, and milk hoppers served with coconut sambol, onion sambol, dhal curry, and potato curry." data-si="සාමාන්‍ය, බිත්තර සහ කිරි ආප්ප තේරීමක්, කොකෝනට් සම්බෝල්, ලූනු සම්බෝල්, ඩාල් කරිය සහ අර්තාපල් කරිය සමඟ පිළියෙල කෙරේ.">
+                                A selection of plain, egg, and milk hoppers served with coconut sambol, onion sambol, dhal curry, and potato curry.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                    <span class="menu-item-tag" data-en="Vegetarian" data-si="නිර්මාංශ">Vegetarian</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Prawn Kottu -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Prawn Kottu">
+                            <span class="menu-item-badge" data-en="New" data-si="අලුත්">New</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Prawn Kottu with Garlic Butter" data-si="සුදුළූණු බටර් සමඟ ඉස්සන් කොත්තු">Prawn Kottu with Garlic Butter</h4>
+                                <div class="menu-item-price">Rs. 1100</div>
+                            </div>
+                            <p class="menu-item-description" data-en="A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices." data-si="සාම්ප්‍රදායික කොත්තු වල අලංකාර ආකාරයක්, ඉස්සන්, සුදුළූණු බටර්, නැවුම් එළවළු සහ විශේෂ මසාලා මිශ්‍රණයක් සමඟ.">
+                                A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Kottu Specials" data-si="කොත්තු විශේෂ">Kottu Specials</span>
+                                    <span class="menu-item-tag" data-en="Fresh Seafood" data-si="නැවුම් මාළු">Fresh Seafood</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rice & Curry Category -->
+            <div class="menu-category-section" id="rice-category" style="display: none;">
+                <div class="category-header">
+                    <h3 class="category-name" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</h3>
+                    <span class="category-count">2 Items</span>
+                </div>
+                <div class="menu-items-grid">
+                    <!-- Rice and Curry -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Rice and Curry">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Traditional Rice and Curry Platter" data-si="සාම්ප්‍රදායික බත් සහ කරිය පිරික්සුම">Traditional Rice and Curry Platter</h4>
+                                <div class="menu-item-price">Rs. 850</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Fragrant basmati rice served with 3 different curries (chicken, fish, or vegetable), spicy sambol, papadum, and a side of creamy dhal." data-si="සුවඳවත් බාස්මති බත් කුකුල්, මාළු හෝ එළවළු කරිය 3ක්, කරාපිපිය සම්බෝල්, පපඩම් සහ ක්රීම් ඩාල් සමඟ පිළියෙල කෙරේ.">
+                                Fragrant basmati rice served with 3 different curries (chicken, fish, or vegetable), spicy sambol, papadum, and a side of creamy dhal.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</span>
+                                    <span class="menu-item-tag" data-en="Lunch" data-si="දවල් ආහාර">Lunch</span>
+                                    <span class="menu-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lamprais -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Lamprais">
+                            <span class="menu-item-badge" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Lamprais with Dutch Influence" data-si="ලන්ප්රයිස් ලන්දේසි බලපෑම සමඟ">Lamprais with Dutch Influence</h4>
+                                <div class="menu-item-price">Rs. 950</div>
+                            </div>
+                            <p class="menu-item-description" data-en="A Dutch-influenced dish of rice cooked in stock, served with two meat curries, blachan, fried ash plantain, and special sambols wrapped in banana leaf." data-si="ලන්දේසි බලපෑමක් ඇති ආහාරයක්, ස්ටොක් වල පිසූ බත්, මස් කරිය දෙකක්, බ්ලාචන්, පොල් ගස් බැදූ ඇට වර්ග සහ විශේෂ සම්බෝල් කෙලෙල් කොළෙන් ඔතා පිළියෙල කෙරේ.">
+                                A Dutch-influenced dish of rice cooked in stock, served with two meat curries, blachan, fried ash plantain, and special sambols wrapped in banana leaf.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</span>
+                                    <span class="menu-item-tag" data-en="Specialty" data-si="විශේෂත්වය">Specialty</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hoppers Category -->
+            <div class="menu-category-section" id="hoppers-category" style="display: none;">
+                <div class="category-header">
+                    <h3 class="category-name" data-en="Hoppers" data-si="ආප්ප">Hoppers</h3>
+                    <span class="category-count">3 Items</span>
+                </div>
+                <div class="menu-items-grid">
+                    <!-- Egg Hoppers -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Egg Hoppers">
+                            <span class="menu-item-badge" data-en="Popular" data-si="ජනප්‍රිය">Popular</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Egg Hoppers (Appa) with Lunu Miris" data-si="බිත්තර ආප්ප ලුණු මිරිස් සමඟ">Egg Hoppers (Appa) with Lunu Miris</h4>
+                                <div class="menu-item-price">Rs. 250</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Crispy bowl-shaped fermented rice flour pancakes with a perfectly cooked free-range egg in the center. Served with spicy onion chili sambol and creamy coconut sambol." data-si="පුළුස්සා ඇති බත් පිටි ආප්ප සහ නිසි ලෙස පිසූ බිත්තරයක් මධ්‍යයේ ඇත. කරාපිපිය සහ කොකෝනට් සම්බෝල් සමඟ පිළියෙල කෙරේ.">
+                                Crispy bowl-shaped fermented rice flour pancakes with a perfectly cooked free-range egg in the center. Served with spicy onion chili sambol and creamy coconut sambol.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                    <span class="menu-item-tag" data-en="Breakfast" data-si="උදේ ආහාර">Breakfast</span>
+                                    <span class="menu-item-tag" data-en="Vegetarian" data-si="නිර්මාංශ">Vegetarian</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- String Hoppers -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="String Hoppers">
+                            <span class="menu-item-badge" data-en="Chef's Choice" data-si="රසවේදියාගේ තේරීම">Chef's Choice</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="String Hoppers (Idiyappam) with Curry" data-si="ඉඳි ආප්ප කරිය සමඟ">String Hoppers (Idiyappam) with Curry</h4>
+                                <div class="menu-item-price">Rs. 550</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Delicate steamed rice noodle nests made from rice flour. Served with creamy coconut sambol and your choice of chicken, fish, or vegetable curry." data-si="බත් පිටි වලින් සාදන ලද සුක්කුල් බත් නූඩ්ල් සෙවිලි. කොකොනට් සම්බෝල් සහ ඔබේ තෝරාගත් කුකුල්, මාළු හෝ එළවළු කරිය සමඟ පිළියෙල කෙරේ.">
+                                Delicate steamed rice noodle nests made from rice flour. Served with creamy coconut sambol and your choice of chicken, fish, or vegetable curry.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                    <span class="menu-item-tag" data-en="Dinner" data-si="රාත්‍රී ආහාර">Dinner</span>
+                                    <span class="menu-item-tag" data-en="Gluten Free" data-si="ග්ලූටන් නැති">Gluten Free</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Vegetarian Hoppers -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Vegetarian Hoppers">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Vegetarian Hoppers Platter" data-si="නිර්මාංශ ආප්ප පිරික්සුම">Vegetarian Hoppers Platter</h4>
+                                <div class="menu-item-price">Rs. 650</div>
+                            </div>
+                            <p class="menu-item-description" data-en="A selection of plain, egg, and milk hoppers served with coconut sambol, onion sambol, dhal curry, and potato curry." data-si="සාමාන්‍ය, බිත්තර සහ කිරි ආප්ප තේරීමක්, කොකෝනට් සම්බෝල්, ලූනු සම්බෝල්, ඩාල් කරිය සහ අර්තාපල් කරිය සමඟ පිළියෙල කෙරේ.">
+                                A selection of plain, egg, and milk hoppers served with coconut sambol, onion sambol, dhal curry, and potato curry.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                    <span class="menu-item-tag" data-en="Vegetarian" data-si="නිර්මාංශ">Vegetarian</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kottu Specials Category -->
+            <div class="menu-category-section" id="kottu-category" style="display: none;">
+                <div class="category-header">
+                    <h3 class="category-name" data-en="Kottu Specials" data-si="කොත්තු විශේෂ">Kottu Specials</h3>
+                    <span class="category-count">2 Items</span>
+                </div>
+                <div class="menu-items-grid">
+                    <!-- Kottu Roti -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Kottu Roti">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Chicken Kottu Roti Special" data-si="කුකුල් කොත්තු රොටි විශේෂ">Chicken Kottu Roti Special</h4>
+                                <div class="menu-item-price">Rs. 750</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Chopped roti stir-fried with vegetables, egg, succulent chicken pieces, and aromatic spices, creating a uniquely Sri Lankan street food experience." data-si="කපා ඇති රොටි, එළවළු, බිත්තර, කුකුල් මස් කැබලි සහ සුවඳවත් මසාලා සමඟ හරියා පිසීම, ශ්‍රී ලාංකික වීදි ආහාර අත්දැකීමක් නිර්මාණය කරයි.">
+                                Chopped roti stir-fried with vegetables, egg, succulent chicken pieces, and aromatic spices, creating a uniquely Sri Lankan street food experience.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Kottu Specials" data-si="කොත්තු විශේෂ">Kottu Specials</span>
+                                    <span class="menu-item-tag" data-en="Street Food" data-si="වීදි ආහාර">Street Food</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Prawn Kottu -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Prawn Kottu">
+                            <span class="menu-item-badge" data-en="New" data-si="අලුත්">New</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Prawn Kottu with Garlic Butter" data-si="සුදුළූණු බටර් සමඟ ඉස්සන් කොත්තු">Prawn Kottu with Garlic Butter</h4>
+                                <div class="menu-item-price">Rs. 1100</div>
+                            </div>
+                            <p class="menu-item-description" data-en="A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices." data-si="සාම්ප්‍රදායික කොත්තු වල අලංකාර ආකාරයක්, ඉස්සන්, සුදුළූණු බටර්, නැවුම් එළවළු සහ විශේෂ මසාලා මිශ්‍රණයක් සමඟ.">
+                                A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Kottu Specials" data-si="කොත්තු විශේෂ">Kottu Specials</span>
+                                    <span class="menu-item-tag" data-en="Fresh Seafood" data-si="නැවුම් මාළු">Fresh Seafood</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fresh Seafood Category -->
+            <div class="menu-category-section" id="seafood-category" style="display: none;">
+                <div class="category-header">
+                    <h3 class="category-name" data-en="Fresh Seafood" data-si="නැවුම් මාළු">Fresh Seafood</h3>
+                    <span class="category-count">2 Items</span>
+                </div>
+                <div class="menu-items-grid">
+                    <!-- Seafood Curry -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Seafood Curry">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Sri Lankan Seafood Curry" data-si="ශ්‍රී ලාංකික මාළු කරිය">Sri Lankan Seafood Curry</h4>
+                                <div class="menu-item-price">Rs. 1200</div>
+                            </div>
+                            <p class="menu-item-description" data-en="Fresh catch of the day cooked in a rich coconut milk curry with traditional Sri Lankan spices, served with steamed rice and side vegetables." data-si="දිනකට නැවුම් අල්ලා ගත් මාළු, සමෘද්ධ කොකෝනට් කිරි කරිය සහ සාම්ප්‍රදායික ශ්‍රී ලංකා මසාලා වලින් පිසීම, වෑපූරු බත් සහ පැත්තේ එළවළු සමඟ පිළියෙල කෙරේ.">
+                                Fresh catch of the day cooked in a rich coconut milk curry with traditional Sri Lankan spices, served with steamed rice and side vegetables.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Fresh Seafood" data-si="නැවුම් මාළු">Fresh Seafood</span>
+                                    <span class="menu-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Prawn Kottu -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Prawn Kottu">
+                            <span class="menu-item-badge" data-en="New" data-si="අලුත්">New</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h4 class="menu-item-title" data-en="Prawn Kottu with Garlic Butter" data-si="සුදුළූණු බටර් සමඟ ඉස්සන් කොත්තු">Prawn Kottu with Garlic Butter</h4>
+                                <div class="menu-item-price">Rs. 1100</div>
+                            </div>
+                            <p class="menu-item-description" data-en="A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices." data-si="සාම්ප්‍රදායික කොත්තු වල අලංකාර ආකාරයක්, ඉස්සන්, සුදුළූණු බටර්, නැවුම් එළවළු සහ විශේෂ මසාලා මිශ්‍රණයක් සමඟ.">
+                                A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices.
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-tags">
+                                    <span class="menu-item-tag" data-en="Kottu Specials" data-si="කොත්තු විශේෂ">Kottu Specials</span>
+                                    <span class="menu-item-tag" data-en="Fresh Seafood" data-si="නැවුම් මාළු">Fresh Seafood</span>
+                                </div>
+                                <button class="menu-item-button">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Breakfast Section -->
+    <section id="breakfast" class="meal-time-section">
+        <div class="container">
+            <div class="meal-time-header">
+                <h2 class="meal-time-title" data-en="BREAKFAST SPECIALS" data-si="උදේ විශේෂ">BREAKFAST SPECIALS</h2>
+                <p class="meal-time-subtitle" data-en="Start your day with authentic Sri Lankan breakfast delights. Freshly prepared every morning." data-si="සැබෑ ශ්‍රී ලාංකික උදේ ආහාර සමඟ ඔබේ දවස ආරම්භ කරන්න. සෑම උදෑසනම නැවුම්ව පිළියෙල කරන ලදී.">
+                    Start your day with authentic Sri Lankan breakfast delights. Freshly prepared every morning.
+                </p>
+            </div>
+            
+            <div class="meal-items-grid">
+                <!-- Egg Hoppers -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Egg Hoppers">
+                        <div class="meal-item-price-tag">Rs. 250</div>
+                        <span class="meal-item-badge" data-en="Popular" data-si="ජනප්‍රිය">Popular</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Egg Hoppers with Lunu Miris" data-si="ලුණු මිරිස් සමඟ බිත්තර ආප්ප">Egg Hoppers with Lunu Miris</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Crispy bowl-shaped fermented rice flour pancakes with a perfectly cooked free-range egg in the center. Served with spicy onion chili sambol and creamy coconut sambol." data-si="පුළුස්සා ඇති බත් පිටි ආප්ප සහ නිසි ලෙස පිසූ බිත්තරයක් මධ්‍යයේ ඇත. කරාපිපිය සහ කොකෝනට් සම්බෝල් සමඟ පිළියෙල කෙරේ.">
+                            Crispy bowl-shaped fermented rice flour pancakes with a perfectly cooked free-range egg in the center. Served with spicy onion chili sambol and creamy coconut sambol.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                <span class="meal-item-tag" data-en="Vegetarian" data-si="නිර්මාංශ">Vegetarian</span>
+                                <span class="meal-item-tag" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Coconut Roti -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coconut Roti">
+                        <div class="meal-item-price-tag">Rs. 350</div>
+                        <span class="meal-item-badge" data-en="Chef's Pick" data-si="රසවේදියාගේ තේරීම">Chef's Pick</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Coconut Roti with Sambol" data-si="සම්බෝල් සමඟ පොල් රොටි">Coconut Roti with Sambol</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Traditional Sri Lankan coconut flatbread served with spicy onion sambol, dhal curry, and freshly grated coconut." data-si="සාම්ප්‍රදායික ශ්‍රී ලංකා පොල් රොටි කරාපිපිය ලූනු සම්බෝල්, ඩාල් කරිය සහ නැවුම්ව කිරි කරන ලද පොල් සමඟ.">
+                            Traditional Sri Lankan coconut flatbread served with spicy onion sambol, dhal curry, and freshly grated coconut.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Roti" data-si="රොටි">Roti</span>
+                                <span class="meal-item-tag" data-en="Vegetarian" data-si="නිර්මාංශ">Vegetarian</span>
+                                <span class="meal-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kiribath -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Kiribath">
+                        <div class="meal-item-price-tag">Rs. 400</div>
+                        <span class="meal-item-badge" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Kiribath with Lunu Miris" data-si="ලුණු මිරිස් සමඟ කිරිබත්">Kiribath with Lunu Miris</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Creamy coconut milk rice traditionally served on special occasions, with spicy onion chili sambol and seeni sambol." data-si="විශේෂ අවස්ථාවලදී සාම්ප්‍රදායිකව පිළියෙල කරන ලද කිරි කිරිබත්, කරාපිපිය ලූනු මිරිස් සම්බෝල් සහ සීනි සම්බෝල් සමඟ.">
+                            Creamy coconut milk rice traditionally served on special occasions, with spicy onion chili sambol and seeni sambol.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Rice" data-si="බත්">Rice</span>
+                                <span class="meal-item-tag" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                                <span class="meal-item-tag" data-en="Festive" data-si="උත්සව">Festive</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- String Hoppers -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="String Hoppers">
+                        <div class="meal-item-price-tag">Rs. 550</div>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="String Hoppers with Curry" data-si="කරිය සමඟ ඉඳි ආප්ප">String Hoppers with Curry</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Delicate steamed rice noodle nests made from rice flour. Served with creamy coconut sambol and your choice of chicken, fish, or vegetable curry." data-si="බත් පිටි වලින් සාදන ලද සුක්කුල් බත් නූඩ්ල් සෙවිලි. කොකොනට් සම්බෝල් සහ ඔබේ තෝරාගත් කුකුල්, මාළු හෝ එළවළු කරිය සමඟ පිළියෙල කෙරේ.">
+                            Delicate steamed rice noodle nests made from rice flour. Served with creamy coconut sambol and your choice of chicken, fish, or vegetable curry.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Hoppers" data-si="ආප්ප">Hoppers</span>
+                                <span class="meal-item-tag" data-en="Gluten Free" data-si="ග්ලූටන් නැති">Gluten Free</span>
+                                <span class="meal-item-tag" data-en="Steamed" data-si="වෑළපූ">Steamed</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Lunch Section -->
+    <section id="lunch" class="meal-time-section">
+        <div class="container">
+            <div class="meal-time-header">
+                <h2 class="meal-time-title" data-en="LUNCH SPECIALS" data-si="දවල් විශේෂ">LUNCH SPECIALS</h2>
+                <p class="meal-time-subtitle" data-en="Hearty Sri Lankan lunch meals to satisfy your midday cravings. Made with fresh ingredients and authentic spices." data-si="ඔබේ මධ්‍යාහ්න කැමැත්ත සපුරාලන ශ්‍රී ලාංකික දවල් ආහාර. නැවුම් අමුද්‍රව්‍ය සහ සැබෑ මසාලා වලින් සාදන ලදී.">
+                    Hearty Sri Lankan lunch meals to satisfy your midday cravings. Made with fresh ingredients and authentic spices.
+                </p>
+            </div>
+            
+            <div class="meal-items-grid">
+                <!-- Rice and Curry -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Rice and Curry">
+                        <div class="meal-item-price-tag">Rs. 850</div>
+                        <span class="meal-item-badge" data-en="Best Seller" data-si="හොඳම විකුණුම්කරු">Best Seller</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Traditional Rice and Curry Platter" data-si="සාම්ප්‍රදායික බත් සහ කරිය පිරික්සුම">Traditional Rice and Curry Platter</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Fragrant basmati rice served with 3 different curries (chicken, fish, or vegetable), spicy sambol, papadum, and a side of creamy dhal." data-si="සුවඳවත් බාස්මති බත් කුකුල්, මාළු හෝ එළවළු කරිය 3ක්, කරාපිපිය සම්බෝල්, පපඩම් සහ ක්රීම් ඩාල් සමඟ පිළියෙල කෙරේ.">
+                            Fragrant basmati rice served with 3 different curries (chicken, fish, or vegetable), spicy sambol, papadum, and a side of creamy dhal.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</span>
+                                <span class="meal-item-tag" data-en="Complete Meal" data-si="සම්පූර්ණ ආහාර">Complete Meal</span>
+                                <span class="meal-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kottu Roti -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Kottu Roti">
+                        <div class="meal-item-price-tag">Rs. 750</div>
+                        <span class="meal-item-badge" data-en="Street Food" data-si="වීදි ආහාර">Street Food</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Chicken Kottu Roti Special" data-si="කුකුල් කොත්තු රොටි විශේෂ">Chicken Kottu Roti Special</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Chopped roti stir-fried with vegetables, egg, succulent chicken pieces, and aromatic spices, creating a uniquely Sri Lankan street food experience." data-si="කපා ඇති රොටි, එළවළු, බිත්තර, කුකුල් මස් කැබලි සහ සුවඳවත් මසාලා සමඟ හරියා පිසීම, ශ්‍රී ලාංකික වීදි ආහාර අත්දැකීමක් නිර්මාණය කරයි.">
+                            Chopped roti stir-fried with vegetables, egg, succulent chicken pieces, and aromatic spices, creating a uniquely Sri Lankan street food experience.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Kottu" data-si="කොත්තු">Kottu</span>
+                                <span class="meal-item-tag" data-en="Chicken" data-si="කුකුල්">Chicken</span>
+                                <span class="meal-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lamprais -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Lamprais">
+                        <div class="meal-item-price-tag">Rs. 950</div>
+                        <span class="meal-item-badge" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Lamprais with Dutch Influence" data-si="ලන්දේසි බලපෑම සමඟ ලන්ප්රයිස්">Lamprais with Dutch Influence</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="A Dutch-influenced dish of rice cooked in stock, served with two meat curries, blachan, fried ash plantain, and special sambols wrapped in banana leaf." data-si="ලන්දේසි බලපෑමක් ඇති ආහාරයක්, ස්ටොක් වල පිසූ බත්, මස් කරිය දෙකක්, බ්ලාචන්, පොල් ගස් බැදූ ඇට වර්ග සහ විශේෂ සම්බෝල් කෙලෙල් කොළෙන් ඔතා පිළියෙල කෙරේ.">
+                            A Dutch-influenced dish of rice cooked in stock, served with two meat curries, blachan, fried ash plantain, and special sambols wrapped in banana leaf.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</span>
+                                <span class="meal-item-tag" data-en="Specialty" data-si="විශේෂත්වය">Specialty</span>
+                                <span class="meal-item-tag" data-en="Banana Leaf" data-si="කෙලෙල් කොළ">Banana Leaf</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dhal Curry with Rice -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Dhal Curry">
+                        <div class="meal-item-price-tag">Rs. 650</div>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Dhal Curry with Rice" data-si="ඩාල් කරිය සහ බත්">Dhal Curry with Rice</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Creamy lentil curry cooked with coconut milk and spices, served with steamed rice and vegetable sides." data-si="කොකෝනට් කිරි සහ මසාලා වලින් පිසූ ක්රීම් ඩාල් කරිය, වෑපූරු බත් සහ එළවළු පැතිකඩ සමඟ.">
+                            Creamy lentil curry cooked with coconut milk and spices, served with steamed rice and vegetable sides.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Vegetarian" data-si="නිර්මාංශ">Vegetarian</span>
+                                <span class="meal-item-tag" data-en="Rice & Curry" data-si="බත් සහ කරිය">Rice & Curry</span>
+                                <span class="meal-item-tag" data-en="Healthy" data-si="නිරෝගී">Healthy</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Dinner Section -->
+    <section id="dinner" class="meal-time-section">
+        <div class="container">
+            <div class="meal-time-header">
+                <h2 class="meal-time-title" data-en="DINNER SPECIALS" data-si="රාත්‍රී විශේෂ">DINNER SPECIALS</h2>
+                <p class="meal-time-subtitle" data-en="End your day with exquisite Sri Lankan dinner experiences. Perfect for family gatherings and special occasions." data-si="විශිෂ්ට ශ්‍රී ලාංකික රාත්‍රී ආහාර අත්දැකීම් සමඟ ඔබේ දවස අවසන් කරන්න. පවුල් රැස්වීම් සහ විශේෂ අවස්ථා සඳහා ප්‍රමාණවත්.">
+                    End your day with exquisite Sri Lankan dinner experiences. Perfect for family gatherings and special occasions.
+                </p>
+            </div>
+            
+            <div class="meal-items-grid">
+                <!-- Seafood Curry -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Seafood Curry">
+                        <div class="meal-item-price-tag">Rs. 1200</div>
+                        <span class="meal-item-badge" data-en="Fresh Catch" data-si="නැවුම් අල්ලුම">Fresh Catch</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Sri Lankan Seafood Curry" data-si="ශ්‍රී ලාංකික මාළු කරිය">Sri Lankan Seafood Curry</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Fresh catch of the day cooked in a rich coconut milk curry with traditional Sri Lankan spices, served with steamed rice and side vegetables." data-si="දිනකට නැවුම් අල්ලා ගත් මාළු, සමෘද්ධ කොකෝනට් කිරි කරිය සහ සාම්ප්‍රදායික ශ්‍රී ලංකා මසාලා වලින් පිසීම, වෑපූරු බත් සහ පැත්තේ එළවළු සමඟ පිළියෙල කෙරේ.">
+                            Fresh catch of the day cooked in a rich coconut milk curry with traditional Sri Lankan spices, served with steamed rice and side vegetables.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Seafood" data-si="මාළු">Seafood</span>
+                                <span class="meal-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                                <span class="meal-item-tag" data-en="Rich" data-si="සමෘද්ධ">Rich</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prawn Kottu -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Prawn Kottu">
+                        <div class="meal-item-price-tag">Rs. 1100</div>
+                        <span class="meal-item-badge" data-en="New" data-si="අලුත්">New</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Prawn Kottu with Garlic Butter" data-si="සුදුළූණු බටර් සමඟ ඉස්සන් කොත්තු">Prawn Kottu with Garlic Butter</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices." data-si="සාම්ප්‍රදායික කොත්තු වල අලංකාර ආකාරයක්, ඉස්සන්, සුදුළූණු බටර්, නැවුම් එළවළු සහ විශේෂ මසාලා මිශ්‍රණයක් සමඟ.">
+                            A luxurious take on traditional kottu with succulent prawns, garlic butter, fresh vegetables, and a special blend of spices.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Kottu" data-si="කොත්තු">Kottu</span>
+                                <span class="meal-item-tag" data-en="Seafood" data-si="මාළු">Seafood</span>
+                                <span class="meal-item-tag" data-en="Garlic" data-si="සුදුළූණු">Garlic</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chicken Curry -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Chicken Curry">
+                        <div class="meal-item-price-tag">Rs. 900</div>
+                        <span class="meal-item-badge" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Sri Lankan Chicken Curry" data-si="ශ්‍රී ලාංකික කුකුල් කරිය">Sri Lankan Chicken Curry</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Tender chicken cooked in a rich, spicy coconut curry with traditional Sri Lankan spices, served with steamed rice." data-si="සාම්ප්‍රදායික ශ්‍රී ලංකා මසාලා සමඟ සමෘද්ධ, කරාපිපිය කොකෝනට් කරිය තුළ පිසූ කුකුල් මස්, වෑපූරු බත් සමඟ.">
+                            Tender chicken cooked in a rich, spicy coconut curry with traditional Sri Lankan spices, served with steamed rice.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Chicken" data-si="කුකුල්">Chicken</span>
+                                <span class="meal-item-tag" data-en="Spicy" data-si="කරාපිපිය">Spicy</span>
+                                <span class="meal-item-tag" data-en="Coconut Curry" data-si="පොල් කරිය">Coconut Curry</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fish Ambul Thiyal -->
+                <div class="meal-item-card">
+                    <div class="meal-item-image">
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Fish Ambul Thiyal">
+                        <div class="meal-item-price-tag">Rs. 1000</div>
+                        <span class="meal-item-badge" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                    </div>
+                    <div class="meal-item-content">
+                        <div class="meal-item-header">
+                            <h4 class="meal-item-title" data-en="Fish Ambul Thiyal" data-si="මාළු අම්බුල් තියල්">Fish Ambul Thiyal</h4>
+                            <div class="meal-item-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="meal-item-description" data-en="Sour and spicy fish curry made with goraka (malabar tamarind) - a signature dish from Southern Sri Lanka." data-si="ගොරකා (මලබර් දෙහි) වලින් සාදන ලද ඇඹුල් සහ කරාපිපිය මාළු කරිය - දකුණු ශ්‍රී ලංකාවේ අත්සනක්.">
+                            Sour and spicy fish curry made with goraka (malabar tamarind) - a signature dish from Southern Sri Lanka.
+                        </p>
+                        <div class="meal-item-footer">
+                            <div class="meal-item-tags">
+                                <span class="meal-item-tag" data-en="Fish" data-si="මාළු">Fish</span>
+                                <span class="meal-item-tag" data-en="Traditional" data-si="සාම්ප්‍රදායික">Traditional</span>
+                                <span class="meal-item-tag" data-en="Sour" data-si="ඇඹුල්">Sour</span>
+                            </div>
+                            <button class="meal-item-button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section with Video -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title" data-en="OUR STORY" data-si="අපේ කතාව">OUR STORY</h2>
+            <div class="about-content">
+                <div class="about-video">
+                    <video id="aboutVideo" poster="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1">
+                        <source src="https://videos.pexels.com/video-files/5657164/5657164-hd_1920_1080_30fps.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-play-btn" id="aboutVideoPlayBtn">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3 data-en="Bringing Sri Lankan Flavors to the World" data-si="ලොවට ශ්‍රී ලාංකික රසය ගෙන එමින්">Bringing Sri Lankan Flavors to the World</h3>
+                    <p data-en="Founded in Colombo in 2005, Spice Ceylon started as a small family restaurant serving traditional Sri Lankan meals. Our passion for authentic flavors and hospitality quickly made us a local favorite." data-si="කොළඹදී 2005 දී පිහිටුවන ලද ස්පයිස් සිලෝන් කුඩා පවුල් අවන්හලක් ලෙස ආරම්භ විය. සැබෑ රස සහ සත්කාරකත්වය පිළිබඳ අපගේ ආසාව ඉක්මනින් අපව දේශීය ප්‍රියතමයක් බවට පත් කළේය.">
+                        Founded in Colombo in 2005, Spice Ceylon started as a small family restaurant serving traditional Sri Lankan meals. Our passion for authentic flavors and hospitality quickly made us a local favorite.
+                    </p>
+                    <p data-en="Today, we continue to honor our roots while introducing Sri Lankan cuisine to a global audience. Every dish is prepared with the freshest ingredients, aromatic spices, and traditional cooking methods." data-si="අද, අපි අපගේ මුල් ගැලපීම් ගරු කරමින් ශ්‍රී ලංකා ආහාර ලොවට හඳුන්වනවා. සෑම අහාරයක්ම නැවුම්ම අමුද්‍රව්‍ය, සුවඳවත් මසාලා සහ සාම්ප්‍රදායික පිසීමේ ක්‍රමවලින් සකස් කෙරේ.">
+                        Today, we continue to honor our roots while introducing Sri Lankan cuisine to a global audience. Every dish is prepared with the freshest ingredients, aromatic spices, and traditional cooking methods.
+                    </p>
+                    <p data-en="Our chefs combine time-honored recipes with contemporary presentation, creating a dining experience that is both authentic and innovative. Come taste the difference that passion and tradition make." data-si="අපගේ පුහුණුවීම් කාලය ගතවූ වටිනාකම් සමකාලීන ඉදිරිපත් කිරීම සමඟ ඒකාබද්ධ කරයි, සැබෑ සහ නව්‍ය ආහාර අත්දැකීමක් නිර්මාණය කරයි. ආසාව සහ සම්ප්‍රදාය වෙනස කරන රසය අත්විඳින්න එන්න.">
+                        Our chefs combine time-honored recipes with contemporary presentation, creating a dining experience that is both authentic and innovative. Come taste the difference that passion and tradition make.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" data-en="VISIT US" data-si="අපව පිලිගන්න">VISIT US</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 data-en="Location & Hours" data-si="ස්ථානය සහ පැය">Location & Hours</h3>
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--primary-color); margin-right: 10px;"></i> <strong data-en="Address:" data-si="ලිපිනය:">Address:</strong> <span data-en="123 Galle Road, Colombo 03, Sri Lanka" data-si="ගාල්ල පාර 123, කොළඹ 03, ශ්‍රී ලංකාව">123 Galle Road, Colombo 03, Sri Lanka</span></p>
+                    <p><i class="fas fa-phone-alt" style="color: var(--primary-color); margin-right: 10px;"></i> <strong data-en="Phone:" data-si="දුරකථන:">Phone:</strong> <span>+94 11 234 5678</span></p>
+                    <p><i class="fas fa-envelope" style="color: var(--primary-color); margin-right: 10px;"></i> <strong data-en="Email:" data-si="විද්‍යුත් තැපෑල:">Email:</strong> <span>info@spiceceylon.com</span></p>
+                    <p><i class="fas fa-clock" style="color: var(--primary-color); margin-right: 10px;"></i> <strong data-en="Opening Hours:" data-si="විවෘත වේලාවන්:">Opening Hours:</strong></p>
+                    <p style="margin-left: 30px;" data-en="Monday - Friday: 11:00 AM - 10:00 PM" data-si="සඳුදා - සිකුරාදා: පෙරවරු 11:00 - රාත්‍රී 10:00">Monday - Friday: 11:00 AM - 10:00 PM</p>
+                    <p style="margin-left: 30px;" data-en="Saturday - Sunday: 10:00 AM - 11:00 PM" data-si="සෙනසුරාදා - ඉරිදා: පෙරවරු 10:00 - රාත්‍රී 11:00">Saturday - Sunday: 10:00 AM - 11:00 PM</p>
+                    
+                    <div class="social-icons" style="margin-top: 30px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="about-video">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Restaurant exterior" style="width: 100%; height: auto; border-radius: 20px;">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 data-en="Spice Ceylon" data-si="ස්පයිස් සිලෝන්">Spice Ceylon</h3>
+                    <p data-en="Experience the authentic taste of Sri Lanka with our traditional recipes and warm hospitality. We bring the flavors of paradise to your table." data-si="අපගේ සාම්ප්‍රදායික වට්ටෝරු සහ උණුසුම් සත්කාරකත්වය සමඟ ශ්‍රී ලංකාවේ සැබෑ රසය අත්විඳින්න. අපි ස්වර්ගයේ රස ඔබේ මේසයට ගෙන එන්නෙමු.">
+                        Experience the authentic taste of Sri Lanka with our traditional recipes and warm hospitality. We bring the flavors of paradise to your table.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h3 data-en="Quick Links" data-si="වේගයෙන් සබැඳි">Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: white; text-decoration: none;" data-en="Home" data-si="මුල් පිටුව">Home</a></li>
+                        <li><a href="#menu" style="color: white; text-decoration: none;" data-en="Signature Dishes" data-si="විශේෂ ආහාර">Signature Dishes</a></li>
+                        <li><a href="#breakfast" style="color: white; text-decoration: none;" data-en="Breakfast" data-si="උදේ ආහාර">Breakfast</a></li>
+                        <li><a href="#lunch" style="color: white; text-decoration: none;" data-en="Lunch" data-si="දවල් ආහාර">Lunch</a></li>
+                        <li><a href="#dinner" style="color: white; text-decoration: none;" data-en="Dinner" data-si="රාත්‍රී ආහාර">Dinner</a></li>
+                        <li><a href="#about" style="color: white; text-decoration: none;" data-en="Our Story" data-si="අපේ කතාව">Our Story</a></li>
+                        <li><a href="#contact" style="color: white; text-decoration: none;" data-en="Contact" data-si="අමතන්න">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-en="Opening Hours" data-si="විවෘත වේලාවන්">Opening Hours</h3>
+                    <p data-en="Monday - Friday" data-si="සඳුදා - සිකුරාදා">Monday - Friday</p>
+                    <p>11:00 AM - 10:00 PM</p>
+                    <p data-en="Saturday - Sunday" data-si="සෙනසුරාදා - ඉරිදා">Saturday - Sunday</p>
+                    <p>10:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; 2023 Spice Ceylon. All Rights Reserved. | Designed with ❤️ in Sri Lanka" data-si="&copy; 2023 ස්පයිස් සිලෝන්. සියලුම හිමිකම් ඇවිරිණි. | ශ්‍රී ලංකාවේ ❤️ සමඟ නිර්මාණය කරන ලදී">&copy; 2023 Spice Ceylon. All Rights Reserved. | Designed with ❤️ in Sri Lanka</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+    
+    <script>
+        // ===== LOADING ANIMATION =====
+        const loader = document.getElementById('loader');
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+                document.body.style.overflow = 'auto';
+            }, 1000);
+        });
+        
+        // ===== MOBILE MENU TOGGLE =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+            mobileMenuBtn.style.transform = navMenu.classList.contains('active') 
+                ? 'rotate(90deg)' 
+                : 'rotate(0)';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                mobileMenuBtn.style.transform = 'rotate(0)';
+            });
+        });
+        
+        // ===== BACK TO TOP BUTTON =====
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        // ===== SLIDING BACKGROUND HERO SECTION =====
+        const heroBackgrounds = document.querySelectorAll('.hero-background');
+        let currentBackground = 0;
+        
+        // Function to change background every 10 seconds
+        function changeBackground() {
+            // Remove active class from current background
+            heroBackgrounds[currentBackground].classList.remove('active');
+            
+            // Move to next background
+            currentBackground = (currentBackground + 1) % heroBackgrounds.length;
+            
+            // Add active class to new background
+            heroBackgrounds[currentBackground].classList.add('active');
+        }
+        
+        // Start background rotation (change every 10 seconds)
+        setInterval(changeBackground, 10000);
+        
+        // ===== ABOUT SECTION VIDEO CONTROLS =====
+        const aboutVideo = document.getElementById('aboutVideo');
+        const aboutVideoPlayBtn = document.getElementById('aboutVideoPlayBtn');
+        
+        // Play/Pause functionality for about video
+        aboutVideoPlayBtn.addEventListener('click', () => {
+            if (aboutVideo.paused) {
+                aboutVideo.play();
+                aboutVideoPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                aboutVideoPlayBtn.style.transform = 'translate(-50%, -50%) scale(1.2)';
+            } else {
+                aboutVideo.pause();
+                aboutVideoPlayBtn.innerHTML = '<i class="fas fa-play"></i>';
+                aboutVideoPlayBtn.style.transform = 'translate(-50%, -50%) scale(1)';
+            }
+        });
+        
+        // Update play/pause button when video ends
+        aboutVideo.addEventListener('ended', () => {
+            aboutVideoPlayBtn.innerHTML = '<i class="fas fa-play"></i>';
+            aboutVideoPlayBtn.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+        
+        // ===== THEME TOGGLE FUNCTIONALITY =====
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme or prefer-color-scheme
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const currentTheme = localStorage.getItem('theme');
+        
+        if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+            document.body.classList.add('dark-theme');
+            themeIcon.className = 'fas fa-sun';
+        } else {
+            themeIcon.className = 'fas fa-moon';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            themeToggle.style.transform = 'rotate(360deg)';
+            
+            setTimeout(() => {
+                themeToggle.style.transform = 'rotate(0)';
+            }, 500);
+            
+            if (document.body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = 'fas fa-moon';
+            }
+        });
+        
+        // ===== LANGUAGE TOGGLE FUNCTIONALITY =====
+        const languageToggle = document.getElementById('languageToggle');
+        let currentLanguage = 'en'; // Default language is English
+        
+        // Check for saved language preference
+        const savedLanguage = localStorage.getItem('language');
+        if (savedLanguage) {
+            currentLanguage = savedLanguage;
+            updateLanguage(currentLanguage);
+        }
+        
+        languageToggle.addEventListener('click', () => {
+            currentLanguage = currentLanguage === 'en' ? 'si' : 'en';
+            localStorage.setItem('language', currentLanguage);
+            updateLanguage(currentLanguage);
+            
+            // Add animation to language toggle
+            languageToggle.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                languageToggle.style.transform = 'rotate(0deg)';
+            }, 500);
+        });
+        
+        function updateLanguage(lang) {
+            // Update all elements with data-en and data-si attributes
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (lang === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                } else {
+                    element.textContent = element.getAttribute('data-si');
+                }
+            });
+            
+            // Add Sinhala class to body for font styling
+            if (lang === 'si') {
+                document.body.classList.add('sinhala-text');
+                languageToggle.title = 'English / සිංහල';
+            } else {
+                document.body.classList.remove('sinhala-text');
+                languageToggle.title = 'සිංහල / English';
+            }
+        }
+        
+        // ===== MENU CATEGORY FILTERING =====
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const categorySections = document.querySelectorAll('.menu-category-section');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.style.transform = 'translateY(0) scale(1)';
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                button.style.transform = 'translateY(-8px) scale(1.05)';
+                
+                // Get the category to show
+                const category = button.getAttribute('data-category');
+                
+                // Hide all category sections
+                categorySections.forEach(section => {
+                    section.classList.remove('active');
+                    section.style.display = 'none';
+                });
+                
+                // Show the selected category section
+                const targetSection = document.getElementById(`${category}-category`);
+                targetSection.classList.add('active');
+                targetSection.style.display = 'block';
+                
+                // Animate menu cards
+                setTimeout(() => {
+                    const cards = targetSection.querySelectorAll('.menu-item-card');
+                    cards.forEach((card, index) => {
+                        card.classList.remove('animated');
+                        setTimeout(() => {
+                            card.classList.add('animated');
+                        }, index * 100);
+                    });
+                }, 300);
+                
+                // Smooth scroll to menu section
+                document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        
+        // ===== ADD TO CART FUNCTIONALITY =====
+        const addToCartButtons = document.querySelectorAll('.menu-item-button, .meal-item-button');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                let menuItem;
+                let itemName;
+                
+                // Check if it's a menu item or meal item card
+                if (this.closest('.menu-item-card')) {
+                    menuItem = this.closest('.menu-item-card');
+                    itemName = menuItem.querySelector('.menu-item-title').textContent;
+                } else if (this.closest('.meal-item-card')) {
+                    menuItem = this.closest('.meal-item-card');
+                    itemName = menuItem.querySelector('.meal-item-title').textContent;
+                }
+                
+                // Animate the button
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.backgroundColor = '#4CAF50';
+                this.style.transform = 'rotate(180deg) scale(1.3)';
+                
+                // Add cart animation to header button
+                const orderBtn = document.getElementById('orderNowBtn');
+                orderBtn.style.transform = 'translateY(-5px) scale(1.05)';
+                setTimeout(() => {
+                    orderBtn.style.transform = 'translateY(0) scale(1)';
+                }, 300);
+                
+                // Show notification
+                showNotification(`${itemName} added to cart!`, 'success');
+                
+                // Reset button after 1.5 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-plus"></i>';
+                    this.style.backgroundColor = '';
+                    this.style.transform = '';
+                }, 1500);
+            });
+        });
+        
+        // ===== ORDER NOW BUTTON FUNCTIONALITY =====
+        const orderNowBtn = document.getElementById('orderNowBtn');
+        
+        orderNowBtn.addEventListener('click', () => {
+            // Animate button
+            orderNowBtn.style.transform = 'translateY(-5px) scale(1.1)';
+            setTimeout(() => {
+                orderNowBtn.style.transform = 'translateY(0) scale(1)';
+            }, 300);
+            
+            // Scroll to menu section
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Show order notification
+            showNotification('Ready to place your order! Browse our menu and select your favorites.', 'info');
+        });
+        
+        // ===== NOTIFICATION FUNCTION =====
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '100px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = type === 'success' ? '#4CAF50' : '#2196F3';
+            notification.style.color = 'white';
+            notification.style.padding = '18px 30px';
+            notification.style.borderRadius = '12px';
+            notification.style.zIndex = '9999';
+            notification.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+            notification.style.fontWeight = '600';
+            notification.style.fontSize = '16px';
+            notification.style.animation = 'slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            notification.style.maxWidth = '350px';
+            notification.style.backdropFilter = 'blur(10px)';
+            notification.style.border = '1px solid rgba(255,255,255,0.1)';
+            
+            // Add to document
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 400);
+            }, 3000);
+        }
+        
+        // Add animation styles for notification
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%) translateY(-20px) scale(0.8); opacity: 0; }
+                to { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+                to { transform: translateX(100%) translateY(-20px) scale(0.8); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // ===== SMOOTH SCROLLING FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    // Add animated class to section titles
+                    if(entry.target.classList.contains('section-title')) {
+                        entry.target.classList.add('animated');
+                    }
+                    
+                    // Add animated class to meal time headers
+                    if(entry.target.classList.contains('meal-time-header')) {
+                        entry.target.classList.add('animated');
+                        
+                        // Animate meal items in this section
+                        setTimeout(() => {
+                            const mealItems = entry.target.closest('.meal-time-section').querySelectorAll('.meal-item-card');
+                            mealItems.forEach((item, index) => {
+                                setTimeout(() => {
+                                    item.classList.add('animated');
+                                }, index * 150);
+                            });
+                        }, 300);
+                    }
+                    
+                    // Add animated class to category buttons
+                    if(entry.target.classList.contains('category-btn')) {
+                        setTimeout(() => {
+                            entry.target.classList.add('animated');
+                        }, 100);
+                    }
+                    
+                    // Add animated class to menu cards
+                    if(entry.target.classList.contains('menu-item-card')) {
+                        setTimeout(() => {
+                            entry.target.classList.add('animated');
+                        }, 200);
+                    }
+                    
+                    // Add animated class to about text
+                    if(entry.target.classList.contains('about-text')) {
+                        entry.target.classList.add('animated');
+                    }
+                    
+                    // Add animated class to contact details
+                    if(entry.target.classList.contains('contact-detail')) {
+                        setTimeout(() => {
+                            entry.target.classList.add('animated');
+                        }, 100);
+                    }
+                    
+                    // Add animated class to contact form
+                    if(entry.target.classList.contains('contact-form')) {
+                        entry.target.classList.add('animated');
+                    }
+                    
+                    // Add animated class to footer columns
+                    if(entry.target.classList.contains('footer-col')) {
+                        setTimeout(() => {
+                            entry.target.classList.add('animated');
+                        }, 100);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe section titles
+        document.querySelectorAll('.section-title').forEach(title => {
+            observer.observe(title);
+        });
+        
+        // Observe meal time headers
+        document.querySelectorAll('.meal-time-header').forEach(header => {
+            observer.observe(header);
+        });
+        
+        // Observe category buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            observer.observe(btn);
+        });
+        
+        // Observe menu items
+        document.querySelectorAll('.menu-item-card').forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Observe about text
+        document.querySelectorAll('.about-text').forEach(text => {
+            observer.observe(text);
+        });
+        
+        // Observe contact details
+        document.querySelectorAll('.contact-detail').forEach(detail => {
+            observer.observe(detail);
+        });
+        
+        // Observe contact form
+        document.querySelectorAll('.contact-form').forEach(form => {
+            observer.observe(form);
+        });
+        
+        // Observe footer columns
+        document.querySelectorAll('.footer-col').forEach(col => {
+            observer.observe(col);
+        });
+        
+        // ===== PARALLAX EFFECT FOR FLOATING ELEMENTS =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const floatingElements = document.querySelectorAll('.floating-element');
+            
+            floatingElements.forEach(element => {
+                const speed = element.classList.contains('floating-spice-1') ? 0.5 : 
+                             element.classList.contains('floating-spice-2') ? 0.3 : 0.7;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+        
+        // ===== INITIALIZE ON LOAD =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to hero text
+            setTimeout(() => {
+                document.querySelector('.hero-content h1').style.opacity = '1';
+                document.querySelector('.hero-content p').style.opacity = '1';
+                document.querySelector('.hero-content .btn').style.opacity = '1';
+            }, 300);
+            
+            // Animate menu cards on initial load
+            setTimeout(() => {
+                const initialCards = document.querySelectorAll('#all-category .menu-item-card');
+                initialCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('animated');
+                    }, index * 100);
+                });
+            }, 500);
+            
+            // Auto-play about video after 2 seconds
+            setTimeout(() => {
+                aboutVideo.play().catch(e => {
+                    console.log("Autoplay prevented:", e);
+                    // Show play button if autoplay fails
+                    aboutVideoPlayBtn.style.display = 'flex';
+                });
+                aboutVideoPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }, 2000);
+        });
+        
+        // ===== CURSOR EFFECT =====
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.createElement('div');
+            cursor.style.position = 'fixed';
+            cursor.style.width = '20px';
+            cursor.style.height = '20px';
+            cursor.style.borderRadius = '50%';
+            cursor.style.background = 'radial-gradient(circle, var(--secondary-color), transparent)';
+            cursor.style.pointerEvents = 'none';
+            cursor.style.zIndex = '9999';
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursor.style.transform = 'translate(-50%, -50%)';
+            cursor.style.opacity = '0.7';
+            
+            document.body.appendChild(cursor);
+            
+            setTimeout(() => {
+                cursor.style.opacity = '0';
+                setTimeout(() => {
+                    if (cursor.parentNode) {
+                        document.body.removeChild(cursor);
+                    }
+                }, 300);
+            }, 100);
+        });
+    </script>
+</body>
+</html> 
